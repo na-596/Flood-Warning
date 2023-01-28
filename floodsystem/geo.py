@@ -65,5 +65,5 @@ def rivers_by_station_number(stations, N):
     for i in riverlist:
         if i[1] > N:
             moststations.append([i])
-    
+    moststations = sorted_by_key(moststations, 1)
     return moststations
