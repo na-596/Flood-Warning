@@ -51,6 +51,7 @@ def stations_by_river(river_input):
         stations_on_river.sort()
     return stations_on_river
 
+stations = build_station_list()
 def rivers_by_station_number(stations, N):
     rivers_with_stations = {}
     for station in stations:
@@ -61,9 +62,9 @@ def rivers_by_station_number(stations, N):
             rivers_with_stations[river] = 1
     rivers = rivers_with_stations
     riverlist = list(rivers.items())
-    moststations = []
-    for i in riverlist:
-        if i[1] > N:
-            moststations.append([i])
-    moststations = sorted_by_key(moststations, 1)
-    return moststations
+    riverlist = sorted_by_key(riverlist,1)   
+    for rivers in riverlist:
+        if riverlist[-N][1] == riverlist[-(N+1)][1]:
+            N += 1
+        else:
+            return riverlist[-(N):]
