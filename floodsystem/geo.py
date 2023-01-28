@@ -6,6 +6,8 @@ geographical data.
 """
 from .utils import sorted_by_key  # noqa
 from haversine import haversine, Unit
+from floodsystem.stationdata import build_station_list
+
 def stations_by_distance(stations, p):
     stations_with_distances = []
     for station in stations:
@@ -34,4 +36,17 @@ def rivers_with_station(stations):
             rivers_with_stations[river] += 1
         else:
             rivers_with_stations[river] = 1
-    return rivers_with_stations
+    rivers = rivers_with_stations
+    riverlist = list(rivers.items())
+    rivernamelist = [x[0] for x in riverlist]
+    rivernamelist.sort()
+    return rivernamelist
+
+def stations_by_river(river_input):
+    stations_on_river = []
+    stations = build_station_list()
+    for station in stations:
+        if river_input == station.river:
+            stations_on_river.append([station.name])
+        stations_on_river.sort()
+    return stations_on_river
