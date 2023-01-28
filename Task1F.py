@@ -1,0 +1,7 @@
+from floodsystem.geo import stations_within_radius
+from floodsystem.stationdata import build_station_list
+stations = build_station_list()
+from floodsystem.station import inconsistent_typical_range_stations
+inconsistent_stations = inconsistent_typical_range_stations(stations)
+inconsistent_stations = sorted(inconsistent_stations)
+print(inconsistent_stations)
