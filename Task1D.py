@@ -6,4 +6,5 @@ stations = build_station_list()
 
 river = rivers_with_station(stations)
 
-print(len(river), "stations.", "First 10 -", river [:10])
+print(len(river), "rivers.", "First 10 -", river [:10])
+
