@@ -10,7 +10,7 @@ def stations_by_distance(stations, p):
     stations_with_distances = []
     for station in stations:
         distance = haversine(station.coord, p)
-        stations_with_distances.append(station.name, distance)
+        stations_with_distances.append([station.name, distance])
     stations_with_distances = sorted_by_key(stations_with_distances,1)
     return stations_with_distances
 
