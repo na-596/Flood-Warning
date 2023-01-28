@@ -24,3 +24,14 @@ def stations_within_radius(stations, centre, r):
             stations_in_radius.append(station.name)
     stations_in_radius = sorted(stations_in_radius)
     return stations_in_radius
+
+
+def rivers_with_station(stations):
+    rivers_with_stations = {}
+    for station in stations:
+        river = station.river
+        if river in rivers_with_stations:
+            rivers_with_stations[river] += 1
+        else:
+            rivers_with_stations[river] = 1
+    return rivers_with_stations
