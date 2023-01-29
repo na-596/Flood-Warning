@@ -19,4 +19,26 @@ def teststations_within_radius():
     assert stations_within_radius(stations, [52.2053, 0.1218], 10) == ['Bin Brook', 'Cambridge Baits Bite', "Cambridge Byron's Pool",
  'Cambridge Jesus Lock', 'Comberton', 'Dernford', 'Girton',
  'Haslingfield Burnt Mill', 'Lode', 'Oakington', 'Stapleford']
+
+import unittest
+from floodsystem.geo import rivers_with_station
+from floodsystem.stationdata import build_station_list
+from floodsystem.geo import stations_by_river
+
+
+class TestRiversWithStation(unittest.TestCase):
     
+    def test_not_empty():
+        result = rivers_with_station(stations)
+        assert len(result) > 0
+
+    def test_unique_rivers():
+        result = rivers_with_station(stations)
+        assert len(set(result)) == len(result)
+
+    def test_alphabetical_order():
+        result = rivers_with_station(stations)
+        assert result == sorted(result)
+    
+
+
