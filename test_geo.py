@@ -10,7 +10,7 @@ def test_haversine():
     assert round(haversine((52.2296756, 21.0122287), (51.509865, -0.118092)), 2) == 1447.81
     assert round(haversine((35.6894875, 139.6917064), (-33.8599358, 151.2111111)), 2) == 7825.68
 
- #278.546 15190.582
+ 
 
 #tested distance using google
 from floodsystem.stationdata import build_station_list
