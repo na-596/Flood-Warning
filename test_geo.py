@@ -1,0 +1,22 @@
+from haversine import haversine
+from floodsystem.geo import stations_by_distance
+from floodsystem.utils import sorted_by_key  # noqa
+from floodsystem.geo import stations_within_radius
+def test_haversine():
+    assert round(haversine((35.6894875, 139.6917064), (-33.8599358, 151.2111111)), 3)
+    #test known inputs
+    #same point should have zero
+    assert round(haversine((27,12), (27,12)),2) == 0.0
+    assert round(haversine((52.2296756, 21.0122287), (51.509865, -0.118092)), 2) == 1447.81
+    assert round(haversine((35.6894875, 139.6917064), (-33.8599358, 151.2111111)), 2) == 7825.68
+
+ #278.546 15190.582
+
+#tested distance using google
+from floodsystem.stationdata import build_station_list
+stations = build_station_list()
+def teststations_within_radius():
+    assert stations_within_radius(stations, [52.2053, 0.1218], 10) == ['Bin Brook', 'Cambridge Baits Bite', "Cambridge Byron's Pool",
+ 'Cambridge Jesus Lock', 'Comberton', 'Dernford', 'Girton',
+ 'Haslingfield Burnt Mill', 'Lode', 'Oakington', 'Stapleford']
+    
