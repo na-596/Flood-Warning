@@ -13,7 +13,7 @@ def test_create_monitoring_station():
     m_id = "test-m-id"
     label = "some station"
     coord = (-2.0, 4.0)
-    trange = (-2.3, 3.4445)
+    trange = (1, 2)
     river = "River X"
     town = "My Town"
     s = MonitoringStation(s_id, m_id, label, coord, trange, river, town)
@@ -25,4 +25,15 @@ def test_create_monitoring_station():
     assert s.typical_range == trange
     assert s.river == river
     assert s.town == town
+
+    #tests for relative_water_level()
+    s.latest_level = 1.5
+    assert s.relative_water_level() == 0.5
+
+    s.latest_level = 2
+    assert s.relative_water_level() == 1
     
+    s.typical_range = (2, 1)
+    assert s.relative_water_level() == None
+    
+
