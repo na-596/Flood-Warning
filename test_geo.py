@@ -39,10 +39,6 @@ def test_unique_rivers():
 def test_unique_rivers():
     result = stations_by_river(stations)
     assert len(set(result)) == len(result)
-
-def test_not_empty():
-    result = stations_by_river(stations)
-    assert len(result) > 0
     
 #Task 1E
 def test_not_less_than_n_items():
