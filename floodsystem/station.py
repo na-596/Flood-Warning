@@ -48,8 +48,8 @@ class MonitoringStation:
             return True
     
     def relative_water_level(self):
-        if self.typical_range_consistent(self) == True:
-        #if self.typical_range[0] < self.typical_range[1]:
+        #if self.typical_range_consistent(self) == True:
+        if self.typical_range[0] < self.typical_range[1]:
             x = self.latest_level
             relative_water_level_value = (x - self.typical_range[0]) // self.typical_range
             return relative_water_level_value

@@ -5,7 +5,7 @@ def stations_level_over_threshold(stations, tol):
     update_water_levels(stations)
     stations_level_over = []
     for station in stations:
-        if station.typical_range_consistent(station) == True and station.relative_water_level >  tol:
+        if station.typical_range_consistent == True and station.relative_water_level >  tol:
                 stations_level_over.append((station, MonitoringStation.relative_water_level))
     
 
