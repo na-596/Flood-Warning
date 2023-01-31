@@ -29,4 +29,4 @@ def plot_water_levels(station, dt):
     plt.tight_layout()
     return plt.show()
 
-plot_water_levels("Whaddon", 5)
+plot_water_levels("Cam", 5)
