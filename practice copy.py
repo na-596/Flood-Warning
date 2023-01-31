@@ -2,7 +2,6 @@ import datetime
 
 from floodsystem.datafetcher import fetch_measure_levels
 from floodsystem.stationdata import build_station_list
-from floodsystem.geo import run
 
 
 def test(name, days):
@@ -25,8 +24,7 @@ def test(name, days):
     return data
 
 result = test("Cam", 1)
-for item in result:
-    print(item)
+print(result[1])
 
 
 
