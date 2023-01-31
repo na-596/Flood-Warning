@@ -79,14 +79,4 @@ def rivers_by_station_number(stations, N):
             return riverlist[:N]
 
 
-def plot_water_levels(station, dates, levels):
-    t = dates
-    level = levels
 
-    plt.plot(t, level)
-    plt.xlabel('date')
-    plt.ylabel('water level (m)')
-    plt.xticks(rotation=45);
-    plt.title(station)
-    plt.tight_layout()
-    return plt.show()
