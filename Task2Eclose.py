@@ -29,11 +29,4 @@ def plot_water_levels(station, dt):
     plt.tight_layout()
     return plt.show()
 
-update_water_levels(stations)
-mystat = stations_highest_rel_level(stations,5)
-highest_level_stations = [x[0] for x in mystat]
-plot_water_levels(highest_level_stations[0], 10)
-plot_water_levels(highest_level_stations[1], 10)
-plot_water_levels(highest_level_stations[2], 10)
-plot_water_levels(highest_level_stations[3], 10)
-plot_water_levels(highest_level_stations[4], 10)
+plot_water_levels("Whaddon", 5)

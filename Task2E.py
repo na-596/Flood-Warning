@@ -15,13 +15,21 @@ stations = build_station_list()
 update_water_levels(stations)
 stations2 = stations_highest_rel_level(stations,5)
 highest_level_stations = [x[0] for x in stations2]
+i = 0
+while i < len(highest_level_stations):
+    x = highest_level_stations[i]
+    station_cam = None
+    for the_station in stations:
+        if the_station.name == x:
+            station_cam = the_station
 
-station_cam = None
-for the_station in stations:
-    if the_station.name == highest_level_stations[0]:
-        station_cam = the_station
-dt = 10
-dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
+    dt = 10
+    try:
+        dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
+    except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
+        print(f"Skipping station {x}. Error: {e}")
+        i+=1
+        continue
+    i+=1
+    plot_water_levels(x, dates, levels)
 
-
-plot_water_levels(highest_level_stations[0], dates, levels)
