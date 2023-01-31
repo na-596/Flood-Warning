@@ -75,3 +75,20 @@ def rivers_by_station_number(stations, N):
         else:
             return riverlist[:N]
 
+
+def run(name, days):
+    stations = build_station_list()
+    station_name = name
+    station_cam = None
+    for station in stations:
+        if station.name == station_name:
+            station_cam = station
+            break
+    if not station_cam:
+        print("Station {} could not be found".format(station_name))
+        return
+    dt = days
+    dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
+
+    for date, level in zip(dates, levels):
+        print(date, level)
