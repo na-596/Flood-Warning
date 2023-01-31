@@ -6,6 +6,7 @@ import datetime
 
 from floodsystem.datafetcher import fetch_measure_levels
 from floodsystem.stationdata import build_station_list
-from floodsystem.geo import run
+from floodsystem.geo import test
 
-run("Cam", 2)
+
+test("Cam", 2)
