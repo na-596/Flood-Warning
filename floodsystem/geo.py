@@ -76,7 +76,7 @@ def rivers_by_station_number(stations, N):
             return riverlist[:N]
 
 
-def run(name, days):
+def test(name, days):
     stations = build_station_list()
     station_name = name
     station_cam = None
@@ -90,5 +90,7 @@ def run(name, days):
     dt = days
     dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
 
+    data = []
     for date, level in zip(dates, levels):
-        print(date, level)
+        data.append((date, level))
+    return data
