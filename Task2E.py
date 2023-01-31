@@ -1,22 +1,34 @@
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 from floodsystem.datafetcher import fetch_measure_levels
+import datetime
+from floodsystem.stationdata import build_station_list
+import dateutil.parser
+import requests
+stations = build_station_list()
+from floodsystem.datafetcher import fetch_measure_levels
+import matplotlib.pyplot as plt
+from floodsystem.flood import stations_highest_rel_level
 
-results = fetch_measure_levels("Cam", 10)
+def plot_water_levels(station, dt):
+    station_cam = None
+    for the_station in stations:
+        if the_station.name == station:
+            station_cam = the_station
 
-t = results[0]
-level = results[1]
+    dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
 
-# Plot
-plt.plot(t, level)
+    t = dates
+    level = levels
 
-# Add axis labels, rotate date labels and add plot title
-plt.xlabel('date')
-plt.ylabel('water level (m)')
-plt.xticks(rotation=45);
-plt.title("Station A")
+    plt.plot(t, level)
+    plt.xlabel('date')
+    plt.ylabel('water level (m)')
+    plt.xticks(rotation=45);
+    plt.title("Station A")
+    plt.tight_layout()
+    return plt.show()
 
-# Display plot
-plt.tight_layout()  # This makes sure plot does not cut off date labels
-
-plt.show()
+mystat = stations_highest_rel_level(stations, 5)
+highest_level_stations = [x[0] for x in mystat]
+print(highest_level_stations)

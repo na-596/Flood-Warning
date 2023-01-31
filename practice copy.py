@@ -24,7 +24,9 @@ def test(name, days):
     return data
 
 result = test("Cam", 1)
-print(result[1])
+list2 = [x[0] for x in result]
+
+print(list2)
 
 
 
