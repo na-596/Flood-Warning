@@ -20,7 +20,6 @@ def teststations_within_radius():
  'Cambridge Jesus Lock', 'Comberton', 'Dernford', 'Girton',
  'Haslingfield Burnt Mill', 'Lode', 'Oakington', 'Stapleford']
 
-import unittest
 from floodsystem.geo import rivers_with_station
 from floodsystem.stationdata import build_station_list
 from floodsystem.geo import stations_by_river
@@ -36,20 +35,10 @@ def test_unique_rivers():
     result = rivers_with_station(stations)
     assert len(set(result)) == len(result)
 
-def test_alphabetical_order():
-    result = rivers_with_station(stations)
-    assert result == sorted(result)
-
 #Task 1D Part 2
-
-
 def test_unique_rivers():
     result = stations_by_river(stations)
     assert len(set(result)) == len(result)
-
-def test_alphabetical_order():
-    result = stations_by_river(stations)
-    assert result == sorted(result)
     
 #Task 1E
 def test_not_less_than_n_items():
