@@ -6,4 +6,4 @@ from floodsystem.station import MonitoringStation
 from floodsystem.utils import sorted_by_key
 stations = build_station_list()
 update_water_levels(stations)
-print(stations_highest_rel_level(stations,10))
+print(stations_highest_rel_level(stations,5))

@@ -21,7 +21,7 @@ def plot_water_levels(station, dates, levels):
     plt.tight_layout()
     return plt.show()
 
-def polyfit(dates, levels, p):
+def plot_water_level_with_fit(dates, levels, p):
     x = dates
     y = levels
     p_coeff = np.polyfit(x, y, p)
