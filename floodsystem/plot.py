@@ -9,11 +9,17 @@ import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 import numpy as np
 import matplotlib.pyplot as plt
+stations = build_station_list()
 def plot_water_levels(station, dates, levels):
     t = dates
     level = levels
-
+    mystat = None
+    for the_station in stations:
+        if the_station.name == station:
+            mystat = the_station
     plt.plot(t, level)
+    plt.axhline(y = mystat.typical_range[0], color = 'r', linestyle = '-')
+    plt.axhline(y = mystat.typical_range[1], color = 'b', linestyle = ':')
     plt.xlabel('date')
     plt.ylabel('water level (m)')
     plt.xticks(rotation=45);
