@@ -9,6 +9,7 @@ import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
 import numpy as np
 import matplotlib.pyplot as plt
+
 stations = build_station_list()
 def plot_water_levels(station, dates, levels):
     t = dates
@@ -26,7 +27,7 @@ def plot_water_levels(station, dates, levels):
     plt.title(station)
     plt.tight_layout()
     return plt.show()
-
+import matplotlib
 def plot_water_level_with_fit(station, dates, levels, p):
 # Create set of 10 data points on interval (0, 2)  
     x = matplotlib.dates.date2num(dates)
