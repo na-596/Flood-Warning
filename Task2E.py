@@ -13,7 +13,7 @@ from floodsystem.plot import plot_water_levels
 
 stations = build_station_list()
 update_water_levels(stations)
-stations2 = stations_highest_rel_level(stations,1)
+stations2 = stations_highest_rel_level(stations,5)
 highest_level_stations = [x[0] for x in stations2]
 i = 0
 while i < len(highest_level_stations):
