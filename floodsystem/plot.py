@@ -27,12 +27,29 @@ def plot_water_levels(station, dates, levels):
     plt.tight_layout()
     return plt.show()
 
-def plot_water_level_with_fit(dates, levels, p):
-    x = dates
+def plot_water_level_with_fit(station, dates, levels, p):
+# Create set of 10 data points on interval (0, 2)  
+    x = matplotlib.dates.date2num(dates)
     y = levels
+
+# Find coefficients of best-fit polynomial f(x) of degree 4
     p_coeff = np.polyfit(x, y, p)
+
+# Convert coefficient into a polynomial that can be evaluated,
+# e.g. poly(0.3)
     poly = np.poly1d(p_coeff)
+
+# Plot original data points
     plt.plot(x, y, '.')
-    x1 = np.linspace(x[0], x[-1], 30)
-    plt.plot(x1, poly(x1))
+
+# Plot polynomial fit at 30 points along interval
+    plt.plot(x, poly(x))
+
+# Display plot
+    plt.axhline(y = station.typical_range[0], color = 'r', linestyle = '-')
+    plt.axhline(y = station.typical_range[1], color = 'b', linestyle = ':')
+    plt.xlabel('date')
+    plt.ylabel('water level (m)')
+    plt.xticks(rotation=45);
+    plt.title(station.name)
     return plt.show()
