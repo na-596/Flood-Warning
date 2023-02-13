@@ -12,7 +12,7 @@ import matplotlib.pyplot as plt
 from floodsystem.flood import stations_highest_rel_level
 from floodsystem.stationdata import update_water_levels
 import matplotlib.pyplot as plt
-from floodsystem.plot import plot_water_level_with_fit
+from floodsystem.analysis import polyfit
 
 stations = build_station_list()
 update_water_levels(stations)
@@ -33,5 +33,5 @@ while i < len(highest_level_stations):
         print(f"Skipping station {x}. Error: {e}")
         i+=1
         continue
-    print(plot_water_level_with_fit(station, dates, levels, 4))
+    print(polyfit(dates, levels, 4))
     i+=1
