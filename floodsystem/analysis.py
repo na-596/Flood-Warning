@@ -7,6 +7,5 @@ def polyfit(dates, levels, p):
     y = levels
     p_coeff = np.polyfit(x, y, p)
     poly = np.poly1d(p_coeff)
-    plt.plot(x, y, '.')
-    plt.plot(x, poly(x))
-    return(poly, x[2] - x[1])
+    print(poly)
+    print("d0:", x[1] - x[2])
