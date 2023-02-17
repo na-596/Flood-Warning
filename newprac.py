@@ -11,11 +11,11 @@ from floodsystem.datafetcher import fetch_measure_levels
 import matplotlib.pyplot as plt
 from floodsystem.flood import stations_highest_rel_level
 from floodsystem.stationdata import update_water_levels
-from floodsystem.plot import plot_water_levels
+from floodsystem.analysis import polyfit
 import matplotlib
 stations = build_station_list()
 update_water_levels(stations)
-stations2 = stations_highest_rel_level(stations,1)
+stations2 = stations_highest_rel_level(stations,5)
 highest_level_stations = [x[0] for x in stations2]
 i = 0
 while i < len(highest_level_stations):
@@ -32,25 +32,6 @@ while i < len(highest_level_stations):
         print(f"Skipping station {x}. Error: {e}")
         i+=1
         continue
+    print(polyfit(dates, levels, 4))
     i+=1
 
-# Create set of 10 data points on interval (0, 2)
-x = matplotlib.dates.date2num(dates)
-y = levels
-
-# Find coefficients of best-fit polynomial f(x) of degree 4
-p_coeff = np.polyfit(x, y, 4)
-
-# Convert coefficient into a polynomial that can be evaluated,
-# e.g. poly(0.3)
-poly = np.poly1d(p_coeff)
-
-# Plot original data points
-plt.plot(x, y, '.')
-
-# Plot polynomial fit at 30 points along interval
-plt.plot(x, poly(x))
-
-# Display plot
-plt.show()
-print(poly, x[2] - x[1])
