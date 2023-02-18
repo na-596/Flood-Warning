@@ -11,16 +11,26 @@ from floodsystem.datafetcher import fetch_measure_levels
 import matplotlib.pyplot as plt
 from floodsystem.flood import stations_highest_rel_level
 from floodsystem.stationdata import update_water_levels
-from floodsystem.geo import plot_water_levels
-
+from floodsystem.analysis import polyfit
+import matplotlib
 stations = build_station_list()
 update_water_levels(stations)
 stations2 = stations_highest_rel_level(stations,5)
-highest_level_stations = [x[1] for x in stations2]
-station_cam = None
-for the_station in stations:
-    if the_station.name == highest_level_stations[1]:
-        station_cam = the_station
-dt = 10
-dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
-print(levels)
+highest_level_stations = [x[0] for x in stations2]
+i = 0
+while i < len(highest_level_stations):
+    x = highest_level_stations[i]
+    station_cam = None
+    for the_station in stations:
+        if the_station.name == x:
+            station_cam = the_station
+
+    dt = 10
+    try:
+        dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
+    except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
+        print(f"Skipping station {x}. Error: {e}")
+        i+=1
+        continue
+    polyfit(dates, levels, 4)
+    i+=1
