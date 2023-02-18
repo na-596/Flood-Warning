@@ -60,13 +60,16 @@ def list_dictionaries(lst):
             dictionary[item] = 1
     return dictionary
 
-def overall_flood_risk(town):
-    #dict1 = list_dictionaries(low_list)
-    #dict2 = list_dictionaries(moderate_list)
-    #dict3 = list_dictionaries(high_list)
-    #dict4 = list_dictionaries(severe_list)  
+def weighted_average_town(town, stations):
+    dict1 = list_dictionaries(risk_level(stations)[0])
+    dict2 = list_dictionaries(risk_level(stations)[1])
+    dict3 = list_dictionaries(risk_level(stations)[2])
+    dict4 = list_dictionaries(risk_level(stations)[3])  
     sum = dict4[town]*4 + dict3[town]*3 + dict2[town]*2 + dict1[town]*1
-    weighted_average = sum/(dict4[town] + dict3[town] + dict2[town] + dict1[town])
+    return sum/(dict4[town] + dict3[town] + dict2[town] + dict1[town])
+
+def overall_flood_risk(town):
+    weighted_average = weighted_average_town(town)
     if weighted_average > 3.5:
         return "Severe"
     if weighted_average < 3.5 and weighted_average > 2.5:
@@ -77,7 +80,20 @@ def overall_flood_risk(town):
         return "Low" 
 
 
-def n_riskiest_towns(N):
-    for station in stai
 
+
+def town_list(stations):
+    towns = ()
+    for MonitoringStation.town in stations:
+        if MonitoringStation.town not in towns:
+            towns.append(MonitoringStation.town)
+    return towns
+
+        
+
+def n_riskiest_towns(N, stations):
+    towns = town_list(stations)   
+    for town in towns:
+        overall_flood_risk(town)
+    
 
