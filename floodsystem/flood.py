@@ -93,7 +93,10 @@ def town_list(stations):
 
 def n_riskiest_towns(N, stations):
     towns = town_list(stations)   
+    towns_n_risk = ()
     for town in towns:
-        overall_flood_risk(town)
+        towns_n_risk.append([town, overall_flood_risk(town)])
+    towns_ordered_by_risk = sorted_by_key(towns_n_risk,1)
+    return towns_ordered_by_risk[:N]
     
 
