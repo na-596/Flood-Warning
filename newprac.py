@@ -1,36 +1,40 @@
-import matplotlib
-from haversine import haversine, Unit
+from floodsystem.station import MonitoringStation
 from floodsystem.stationdata import build_station_list
-import datetime
-
-from floodsystem.datafetcher import fetch_measure_levels
-from floodsystem.stationdata import build_station_list
+import numpy as np
+import matplotlib.pyplot as plt
 import matplotlib.pyplot as plt
 from datetime import datetime, timedelta
-import numpy as np
+from floodsystem.datafetcher import fetch_measure_levels
+import datetime
+from floodsystem.stationdata import build_station_list
+import dateutil.parser
+import requests
+from floodsystem.datafetcher import fetch_measure_levels
 import matplotlib.pyplot as plt
-from floodsystem.analysis import polyfit
-stations = build_station_list()
-import numpy as np
-import matplotlib.pyplot as plt
-from floodsystem.flood import stations_highest_rel_level
-from floodsystem.stationdata import update_water_levels
-x = np.linspace(0, 2, 10)
-y = [0.1, 0.09, 0.23, 0.34, 0.78, 0.74, 0.43, 0.31, 0.01, -0.05]
+import matplotlib
 
-# Find coefficients of best-fit polynomial f(x) of degree 4
-p_coeff = np.polyfit(x, y, 4)
-
-# Convert coefficient into a polynomial that can be evaluated,
-# e.g. poly(0.3)
-poly = np.poly1d(p_coeff)
-
-# Plot original data points
-plt.plot(x, y, '.')
-
-# Plot polynomial fit at 30 points along interval
-x1 = np.linspace(x[0], x[-1], 30)
-plt.plot(x1, poly(x1))
-print(x1, poly(x1), poly)
-# Display plot
-plt.show()
+def risk_level(stations):
+    severe_list = []
+    high_list = []
+    moderate_list = []
+    low_list = []
+    level_list = []
+    for station in stations:
+                dt = 2
+                dates, levels = fetch_measure_levels(station.measure_id, dt=datetime.timedelta(days=dt))
+                x = matplotlib.dates.date2num(dates)
+                y = levels
+                p_coeff = np.polyfit(x, y, 4)
+                poly = np.poly1d(p_coeff)     
+                x1 = np.linspace(x[-1]+dt, x[-1]+10, 40)
+                level_list = sorted(poly(x1))
+                f_max = level_list[39]
+                if f_max < 1:
+                    low_list.append((station.town))
+                elif f_max > 1 and f_max < 2:
+                    moderate_list.append((station.town))
+                elif f_max > 2 and f_max < 3:
+                    high_list.append((station.town))
+                else:
+                    severe_list.append((station.town))
+    return low_list, moderate_list, high_list, severe_list

@@ -40,37 +40,32 @@ def stations_highest_rel_level(stations, N):
     return stations_by_relative_level
 
 
-def risk_level(station_name):
-    severe_list = ()
-    high_list = ()
-    moderate_list = ()
-    low_list = ()
-    level_list = ()
-    stations = build_station_list()
-    station_cam = None
+def risk_level(stations):
+    severe_list = []
+    high_list = []
+    moderate_list = []
+    low_list = []
+    level_list = []
     for station in stations:
-        if station.name == station_name:
-                station_cam = station
                 dt = 2
-                dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
+                dates, levels = fetch_measure_levels(station.measure_id, dt=datetime.timedelta(days=dt))
                 x = matplotlib.dates.date2num(dates)
                 y = levels
                 p_coeff = np.polyfit(x, y, 4)
-                poly = np.poly1d(p_coeff)
-                for station in stations:      
-                    x1 = np.linspace(x[-1]+dt, x[-1]+10, 40)
-                    level_list.append(poly(x1))
-                    level_list = sorted(level_list)
-                    f_max = level_list[14]
-                    if f_max < 1:
-                        low_list.append([station.town])
-                    elif f_max > 1 and f_max < 2:
-                        moderate_list.append([station.town])
-                    elif f_max > 2 and f_max < 3:
-                        high_list.append([station.town])
-                    else:
-                        severe_list.append([station.town])
-                return low_list, moderate_list, high_list, severe_list
+                poly = np.poly1d(p_coeff)     
+                x1 = np.linspace(x[-1]+dt, x[-1]+10, 40)
+                level_list = sorted(poly(x1))
+                f_max = level_list[39]
+                if f_max < 1:
+                    low_list.append((station.town))
+                elif f_max > 1 and f_max < 2:
+                    moderate_list.append((station.town))
+                elif f_max > 2 and f_max < 3:
+                    high_list.append((station.town))
+                else:
+                    severe_list.append((station.town))
+    return low_list, moderate_list, high_list, severe_list
+
 
 
 def list_dictionaries(lst):
