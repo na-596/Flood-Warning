@@ -18,31 +18,37 @@ from floodsystem.plot import plot_water_level_with_fit
 from floodsystem.flood import risk_level
 from floodsystem.analysis import getting_list
 import time
-
+#Too slow(fastest time is 20 stations in 15s but there are 2220 stations), dictionary doesnt work (town input incorrect)
 start_time = time.time()
 
 stations = build_station_list()
-station = stations[:20]
+
+
 
 def risk_level(stations):
     severe_list = []
     high_list = []
     moderate_list = []
     low_list = []
+    dt = 2
+    x1 = np.linspace(dt, 15, 10)
     for station in stations:
-        list = getting_list(station)
-        f_max = (list[-1] - station.typical_range[0]) / (station.typical_range[1] - station.typical_range[0])
-        if f_max < 1:
-            low_list.append((station.town))
-        elif f_max > 1 and f_max < 2:
-            moderate_list.append((station.town))
-        elif f_max > 2 and f_max < 3:
-            high_list.append((station.town))
+        list = getting_list(station, x1, dt)
+        if station.typical_range is None:
+            continue
         else:
-            severe_list.append((station.town))
+            f_max = (list[-1] - station.typical_range[0]) / (station.typical_range[1] - station.typical_range[0])      
+            if f_max < 1:
+                low_list.append((station.town))
+            elif f_max > 1 and f_max < 2:
+                moderate_list.append((station.town))
+            elif f_max > 2 and f_max < 3:
+                high_list.append((station.town))
+            else:
+                severe_list.append((station.town))
     return low_list, moderate_list, high_list, severe_list
 
-print(risk_level(station))
+print(risk_level(stations))
 
 end_time = time.time()
 elapsed_time = end_time - start_time
