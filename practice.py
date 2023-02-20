@@ -18,7 +18,6 @@ from floodsystem.plot import plot_water_level_with_fit
 stations = build_station_list()
 def highest_value(station_name):
     stations = build_station_list()
-    station_cam = None
     for station in stations:
         if station.name == station_name: 
                 station_cam = station
