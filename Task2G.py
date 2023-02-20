@@ -6,7 +6,7 @@ from floodsystem.flood import overall_flood_risk
 from floodsystem.flood import n_riskiest_towns
 stations = build_station_list()
 update_water_levels(stations)
-lists = risk_level(stations)
+lists = risk_level(stations[:20])
 dict1 = list_dictionaries(lists[0])
 dict2 = list_dictionaries(lists[1])
 dict3 = list_dictionaries(lists[2])

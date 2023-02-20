@@ -21,7 +21,6 @@ highest_level_stations = [x[0] for x in stations2]
 i = 0
 while i < len(highest_level_stations):
     x = highest_level_stations[i]
-    station = None
     for the_station in stations:
         if the_station.name == x:
             station = the_station
@@ -30,7 +29,6 @@ while i < len(highest_level_stations):
     try:
         dates, levels = fetch_measure_levels(station.measure_id, dt=datetime.timedelta(days=dt))
     except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
-        print(f"Skipping station {x}. Error: {e}")
         i+=1
         continue
     print(plot_water_level_with_fit(station, dates, levels, 4))

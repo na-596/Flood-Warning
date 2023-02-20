@@ -15,42 +15,36 @@ from floodsystem.plot import plot_water_levels
 import matplotlib
 from floodsystem.analysis import polyfit
 from floodsystem.plot import plot_water_level_with_fit
+from floodsystem.flood import risk_level
+from floodsystem.analysis import getting_list
+import time
+
+start_time = time.time()
+
 stations = build_station_list()
-def highest_value(station_name):
-    stations = build_station_list()
+station = stations[:20]
+
+def risk_level(stations):
+    severe_list = []
+    high_list = []
+    moderate_list = []
+    low_list = []
     for station in stations:
-        if station.name == station_name: 
-                station_cam = station
-                dt = 2
-                dates, levels = fetch_measure_levels(station_cam.measure_id, dt=datetime.timedelta(days=dt))
-                x = matplotlib.dates.date2num(dates)
-                y = levels
-                p_coeff = np.polyfit(x, y, 4)
-                poly = np.poly1d(p_coeff)
-                x1 = np.linspace(x[-1]+dt, x[-1]+10, 40)
-                plt.plot(x1, poly(x1))
-                plt.axhline(y = station.typical_range[0], color = 'r', linestyle = '-')
-                plt.axhline(y = station.typical_range[1], color = 'b', linestyle = ':')
-                return plt.show(), poly(x1)
-update_water_levels(stations)
-stations2 = stations_highest_rel_level(stations,1)
-highest_level_stations = [x[0] for x in stations2]
-i = 0
-while i < len(highest_level_stations):
-    x = highest_level_stations[i]
-    for the_station in stations:
-        if the_station.name == x:
-            station = the_station
+        list = getting_list(station)
+        f_max = (list[-1] - station.typical_range[0]) / (station.typical_range[1] - station.typical_range[0])
+        if f_max < 1:
+            low_list.append((station.town))
+        elif f_max > 1 and f_max < 2:
+            moderate_list.append((station.town))
+        elif f_max > 2 and f_max < 3:
+            high_list.append((station.town))
+        else:
+            severe_list.append((station.town))
+    return low_list, moderate_list, high_list, severe_list
 
-    dt = 2
-    try:
-        dates, levels = fetch_measure_levels(station.measure_id, dt=datetime.timedelta(days=dt))
-    except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
-        print(f"Skipping station {x}. Error: {e}")
-        i+=1
-        continue
-    print(highest_value(station.name))
-    print(station.name)
-    i+=1
+print(risk_level(station))
 
+end_time = time.time()
+elapsed_time = end_time - start_time
 
+print(f"Elapsed time: {elapsed_time:.2f} seconds")
