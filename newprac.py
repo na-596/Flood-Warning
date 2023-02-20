@@ -24,7 +24,10 @@ def risk_level(stations):
                 dates, levels = fetch_measure_levels(station.measure_id, dt=datetime.timedelta(days=dt))
                 x = matplotlib.dates.date2num(dates)
                 y = levels
-                p_coeff = np.polyfit(x, y, 4)
+                try:
+                    p_coeff = np.polyfit(x, y, 4)
+                except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
+                    continue
                 poly = np.poly1d(p_coeff)     
                 x1 = np.linspace(x[-1]+dt, x[-1]+10, 40)
                 level_list = sorted(poly(x1))
@@ -38,3 +41,5 @@ def risk_level(stations):
                 else:
                     severe_list.append((station.town))
     return low_list, moderate_list, high_list, severe_list
+stations = build_station_list()
+print(risk_level(stations[:10]))
