@@ -31,14 +31,13 @@ def highest_value(station_name):
                 plt.plot(x1, poly(x1))
                 plt.axhline(y = station.typical_range[0], color = 'r', linestyle = '-')
                 plt.axhline(y = station.typical_range[1], color = 'b', linestyle = ':')
-                return plt.show()
+                return plt.show(), poly(x1)
 update_water_levels(stations)
 stations2 = stations_highest_rel_level(stations,1)
 highest_level_stations = [x[0] for x in stations2]
 i = 0
 while i < len(highest_level_stations):
     x = highest_level_stations[i]
-    station = None
     for the_station in stations:
         if the_station.name == x:
             station = the_station
@@ -51,6 +50,7 @@ while i < len(highest_level_stations):
         i+=1
         continue
     print(highest_value(station.name))
+    print(station.name)
     i+=1
 
 
