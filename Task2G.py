@@ -24,7 +24,7 @@ def risk_level(station):
     for the_station in stations:    
         if the_station.name == station:
             station5 = the_station
-            dt = 2
+            dt = 10
             try:
                 dates, levels = fetch_measure_levels(station5.measure_id, dt=datetime.timedelta(days=dt))
             except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
@@ -45,7 +45,7 @@ def risk_level(station):
             elif f_max > 2 and f_max < 3:
                 return "There is high risk at", station5.town
             else:
-                return "There is severe risk at", station5.town
+                return "There is severe risk at", station5.town, f_max
 
     return "" 
 
