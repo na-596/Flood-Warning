@@ -3,8 +3,12 @@ from floodsystem.station import MonitoringStation
 from .utils import sorted_by_key
 from floodsystem.stationdata import build_station_list
 import numpy as np
-import matplotlib.pyplot as plt
-import matplotlib.pyplot as plt
+from floodsystem.datafetcher import fetch_measure_levels
+import datetime
+from floodsystem.stationdata import build_station_list
+from floodsystem.datafetcher import fetch_measure_levels
+import matplotlib
+import numpy as np
 from datetime import datetime, timedelta
 from floodsystem.datafetcher import fetch_measure_levels
 import datetime
@@ -14,7 +18,8 @@ import requests
 from floodsystem.datafetcher import fetch_measure_levels
 import matplotlib.pyplot as plt
 import matplotlib
-from floodsystem.datafetcher import fetch_measure_levels
+
+
 def stations_level_over_threshold(stations, tol):
     stations_level_over = []
     for station in stations:
