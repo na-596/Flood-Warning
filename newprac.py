@@ -21,47 +21,50 @@ import time
 #Too slow(fastest time is 20 stations in 15s but there are 2220 stations), dictionary doesnt work (town input incorrect)
 start_time = time.time()
 
-stations = build_station_list()
 
 
-def risk_level(stations):
+def risk_level(station):
     severe_list = []
     high_list = []
     moderate_list = []
     low_list = []
     level_list = []
-    for station in stations:
-        dt = 2
-        try:
-            dates, levels = fetch_measure_levels(station.measure_id, dt=datetime.timedelta(days=dt))
-        except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
-            continue
-        x = matplotlib.dates.date2num(dates)
-        if len(x) > 0:
+    stations = build_station_list()
+    for the_station in stations:    
+        if the_station.name == station:
+            station5 = the_station
+            dt = 2
+            dates, levels = fetch_measure_levels(station5.measure_id, dt=datetime.timedelta(days=dt))
+            x = matplotlib.dates.date2num(dates)
             x2 = x - x[-1]
             y = levels
             p_coeff = np.polyfit(x2, y, 4)
             poly = np.poly1d(p_coeff)     
             x1 = np.linspace(dt, 15, 40)
             level_list = sorted(poly(x1))
-        else:
-            continue
-        if station.typical_range is None:
-            continue
-        else:
-                f_max = (level_list[-1] - station.typical_range[0]) / (station.typical_range[1] - station.typical_range[0])
-                if f_max < 1:
-                    low_list.append((station.town))
-                elif f_max > 1 and f_max < 2:
-                    moderate_list.append((station.town))
-                elif f_max > 2 and f_max < 3:
-                    high_list.append((station.town))
-                else:
-                    severe_list.append((station.town))
 
-    return low_list, moderate_list, high_list, severe_list
+            f_max = (level_list[-1] - station5.typical_range[0]) / (station5.typical_range[1] - station5.typical_range[0])
+            if f_max < 1:
+                return "There is low risk at", station5.town
+            elif f_max > 1 and f_max < 2:
+                return "There is moderate risk at", station5.town
+            elif f_max > 2 and f_max < 3:
+                return "There is high risk at", station5.town
+            else:
+                return "There is severe risk at", station5.town 
 
-print(risk_level(stations))
+
+stations = build_station_list()
+update_water_levels(stations)
+stations2 = stations_highest_rel_level(stations,5)
+highest_level_stations = [x[0] for x in stations2]
+
+i = 0
+while i < len(highest_level_stations):
+    print(risk_level(highest_level_stations[i]))
+    i+=1
+
+
 
 end_time = time.time()
 elapsed_time = end_time - start_time

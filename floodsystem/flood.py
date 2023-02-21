@@ -14,6 +14,7 @@ import requests
 from floodsystem.datafetcher import fetch_measure_levels
 import matplotlib.pyplot as plt
 import matplotlib
+from floodsystem.datafetcher import fetch_measure_levels
 def stations_level_over_threshold(stations, tol):
     stations_level_over = []
     for station in stations:
@@ -27,7 +28,31 @@ def stations_level_over_threshold(stations, tol):
             
     return stations_level_over[::-1]
 
+def risk_level(station):
+    level_list = []
+    stations = build_station_list()
+    for the_station in stations:    
+        if the_station.name == station:
+            station5 = the_station
+            dt = 2
+            dates, levels = fetch_measure_levels(station5.measure_id, dt=datetime.timedelta(days=dt))
+            x = matplotlib.dates.date2num(dates)
+            x2 = x - x[-1]
+            y = levels
+            p_coeff = np.polyfit(x2, y, 4)
+            poly = np.poly1d(p_coeff)     
+            x1 = np.linspace(dt, 15, 40)
+            level_list = sorted(poly(x1))
 
+            f_max = (level_list[-1] - station5.typical_range[0]) / (station5.typical_range[1] - station5.typical_range[0])
+            if f_max < 1:
+                return "There is low risk at", station5.town
+            elif f_max > 1 and f_max < 2:
+                return "There is moderate risk at", station5.town
+            elif f_max > 2 and f_max < 3:
+                return "There is high risk at", station5.town
+            else:
+                return "There is severe risk at", station5.town 
 
 
 def stations_highest_rel_level(stations, N):
