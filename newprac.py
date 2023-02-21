@@ -24,10 +24,6 @@ start_time = time.time()
 
 
 def risk_level(station):
-    severe_list = []
-    high_list = []
-    moderate_list = []
-    low_list = []
     level_list = []
     stations = build_station_list()
     for the_station in stations:    

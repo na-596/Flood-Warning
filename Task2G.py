@@ -1,11 +1,58 @@
+import numpy as np
+import matplotlib.pyplot as plt
+import matplotlib.pyplot as plt
+from datetime import datetime, timedelta
+from floodsystem.datafetcher import fetch_measure_levels
+import datetime
 from floodsystem.stationdata import build_station_list
-from floodsystem.stationdata import update_water_levels
+import dateutil.parser
+import requests
+from floodsystem.datafetcher import fetch_measure_levels
+import matplotlib.pyplot as plt
 from floodsystem.flood import stations_highest_rel_level
+from floodsystem.stationdata import update_water_levels
+from floodsystem.plot import plot_water_levels
+import matplotlib
+from floodsystem.analysis import polyfit
+from floodsystem.plot import plot_water_level_with_fit
 from floodsystem.flood import risk_level
+from floodsystem.analysis import getting_list
+
+def risk_level(station):
+    level_list = []
+    stations = build_station_list()
+    for the_station in stations:    
+        if the_station.name == station:
+            station5 = the_station
+            dt = 2
+            try:
+                dates, levels = fetch_measure_levels(station5.measure_id, dt=datetime.timedelta(days=dt))
+            except (ValueError, RuntimeError, TypeError, NameError, KeyError) as e:
+                return "There was a", e
+            x = matplotlib.dates.date2num(dates)
+            x2 = x - x[-1]
+            y = levels
+            p_coeff = np.polyfit(x2, y, 4)
+            poly = np.poly1d(p_coeff)     
+            x1 = np.linspace(dt, 15, 40)
+            level_list = sorted(poly(x1))
+
+            f_max = (level_list[-1] - station5.typical_range[0]) / (station5.typical_range[1] - station5.typical_range[0])
+            if f_max < 1:
+                return "There is low risk at", station5.town
+            elif f_max > 1 and f_max < 2:
+                return "There is moderate risk at", station5.town
+            elif f_max > 2 and f_max < 3:
+                return "There is high risk at", station5.town
+            else:
+                return "There is severe risk at", station5.town
+
+    return "" 
+
 
 stations = build_station_list()
 update_water_levels(stations)
-stations2 = stations_highest_rel_level(stations,5)
+stations2 = stations_highest_rel_level(stations,10)
 highest_level_stations = [x[0] for x in stations2]
 
 i = 0
